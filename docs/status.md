@@ -19,6 +19,8 @@ Live (dev data): https://www.shanelahore.com (cPanel hosting since 11 Nov), back
 | 3. Admin and order handling | **Done and live on dev (17 Oct)**: Live Orders, availability, settings and staff accounts, menu with photos and banners, delivery, customers, discount codes, reports, editing orders. Tested locally; next the team clicks through on dev with real logins and enters the restaurant's real content |
 | 4. Hardening and launch | Not started |
 
+**23 December (uncommitted on `Khan-Branch`):** mobile-first redesign of the customer pages, Home and Menu laid out like the client's interactive preview, a Lahore delivery-area picker and an "added to cart" notice. To do: review the new Urdu strings (person), restaurant checks the area list and centres in `src/features/location/areas.ts`.
+
 ## Milestone checklists
 
 Tick items as they land. Items come from `CLAUDE.md` section 15 and `docs/spec.md`.

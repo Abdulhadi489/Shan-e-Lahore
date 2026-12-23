@@ -17,6 +17,7 @@ import { useBranch } from '../../app/useBranch'
 import { DishThumb } from '../../components/DishThumb'
 import { Turnstile } from '../../components/Turnstile'
 import { useMenu } from '../menu/useMenu'
+import { useArea } from '../location/areas'
 import { cartSubtotal, clearCart, useCart } from './cart'
 import { LocationPicker, type Pin } from './LocationPicker'
 import { getQuote, OrderApiError, placeOrder } from './orderApi'
@@ -45,6 +46,7 @@ export function CheckoutPage() {
   const lines = useCart()
   const menu = useMenu()
   const branch = useBranch()
+  const area = useArea()
   const [pin, setPin] = useState<Pin | null>(null)
   const [codeInput, setCodeInput] = useState('')
   const [appliedCode, setAppliedCode] = useState<string>()
@@ -149,6 +151,7 @@ export function CheckoutPage() {
                   branch={{ lat: Number(branch.data.lat), lng: Number(branch.data.lng) }}
                   pin={pin}
                   onChange={setPin}
+                  area={area}
                 />
               </div>
             )}

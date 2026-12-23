@@ -43,15 +43,6 @@
       transform: translateY(150%);
     }
   }
-
-  /* The mobile header menu drops in (also only for visitors who allow motion). */
-  --animate-menu-down: menu-down 0.2s ease-out;
-  @keyframes menu-down {
-    from {
-      opacity: 0;
-      transform: translateY(-0.5rem);
-    }
-  }
 }
 
 /* The customer site's fonts (the colours above are the whole site's: one orange, the top bar's, and one off-white).
@@ -89,6 +80,13 @@ html[lang='ur'] .heritage {
     /* Never less than a notch's inset, so landscape phones keep content out from under it. */
     --page-pad: max(clamp(1rem, 3vw, 2.5rem), env(safe-area-inset-left), env(safe-area-inset-right));
     --header-h: 0px;
+  }
+
+  /* Phones have a fixed tab bar at the bottom; focused fields and links scroll to above it. */
+  @media (width < 48rem) {
+    html {
+      scroll-padding-bottom: calc(4.5rem + env(safe-area-inset-bottom));
+    }
   }
 
   body {
@@ -169,14 +167,6 @@ html[lang='ur'] .heritage {
   scrollbar-width: none;
   &::-webkit-scrollbar {
     display: none;
-  }
-}
-
-/* Smooth scrolling for the Menu page's own jumps (MenuPage adds the class while it is open); visitors who ask their
-   system for reduced motion keep the instant jump. */
-@media (prefers-reduced-motion: no-preference) {
-  html.smooth-scroll {
-    scroll-behavior: smooth;
   }
 }
 

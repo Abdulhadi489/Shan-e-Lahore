@@ -1,13 +1,15 @@
-import { useEffect, useRef, useState } from 'react'
-import { Link, NavLink, Outlet, useLocation } from 'react-router'
+import { useEffect } from 'react'
+import { Link, NavLink, Outlet, useLocation, useNavigationType } from 'react-router'
 import { useTranslation } from 'react-i18next'
-import { Mail, Menu, PhoneCall, ShoppingBag, X } from 'lucide-react'
+import { House, Mail, PhoneCall, ShoppingBag, UtensilsCrossed } from 'lucide-react'
 import { InstagramIcon, social, TikTokIcon } from '../components/SocialIcons'
+import { AreaPicker } from '../features/location/AreaPicker'
 import { useCart } from '../features/checkout/cart'
 import { phoneLabel } from '../lib/format'
 import { trackPageView } from '../lib/adTags'
 import laceBand from '../assets/lace-folk-band.webp'
 import { CartBar } from './CartBar'
+import { CartNotice } from './CartNotice'
 import { InfoPanel } from './InfoPanel'
 import { SkylineBackdrop } from './SkylineBackdrop'
 import { Wordmark } from './Wordmark'
@@ -33,7 +35,7 @@ function LanguageSwitch() {
       type="button"
       lang={other}
       onClick={() => void i18n.changeLanguage(other)}
-      className="flex h-12 min-w-12 shrink-0 items-center justify-center rounded-full border border-ink px-3 hover:bg-surface/50"
+      className="flex h-11 min-w-11 shrink-0 md:h-12 md:min-w-12 items-center justify-center rounded-full border border-ink px-3 hover:bg-surface/50"
     >
       {t('languageName', { lng: other })}
     </button>
@@ -42,11 +44,11 @@ function LanguageSwitch() {
 
 // Header pills sit on orange, where only espresso text passes contrast; the active page is a cream pill.
 const pillClass = ({ isActive }: { isActive: boolean }) =>
-  `flex min-h-11 min-w-11 items-center justify-center rounded-full px-3 text-sm font-medium ltr:uppercase ltr:tracking-[0.08em] sm:px-4 ltr:sm:tracking-[0.15em] ${isActive ? 'bg-surface' : 'hover:bg-surface/50'}`
+  `flex min-h-11 min-w-11 items-center justify-center rounded-full px-2 text-sm font-medium ltr:uppercase lg:px-3 ltr:lg:tracking-[0.08em] xl:px-4 ltr:xl:tracking-[0.15em] ${isActive ? 'bg-surface' : 'hover:bg-surface/50'}`
 
-// The same pills as the desktop bar, full width and at least 48 px high inside the mobile menu.
-const menuLinkClass = ({ isActive }: { isActive: boolean }) =>
-  `flex min-h-12 w-full items-center justify-start rounded-full px-5 text-sm font-medium ltr:uppercase ltr:tracking-[0.15em] ${isActive ? 'bg-surface' : 'hover:bg-surface/50'}`
+// Phone tab bar: icon over label, the current page on cream.
+const tabClass = ({ isActive }: { isActive: boolean }) =>
+  `flex min-h-14 flex-1 flex-col items-center justify-center gap-0.5 text-xs font-medium ${isActive ? 'bg-surface' : ''}`
 
 const footerLinkClass = ({ isActive }: { isActive: boolean }) =>
   `inline-flex min-h-11 items-center max-md:justify-center ${isActive ? 'font-medium underline underline-offset-4' : 'hover:underline'}`
@@ -60,7 +62,7 @@ function LaceTrim() {
   return (
     <div
       aria-hidden
-      className="h-10 w-full bg-repeat-x bg-[length:auto_100%] sm:h-14"
+      className="h-5 w-full bg-repeat-x bg-[length:auto_100%] sm:h-14"
       style={{ backgroundImage: `url(${laceBand})` }}
     />
   )
@@ -73,48 +75,21 @@ export function CustomerLayout() {
   const phone = useBranch().data?.phone
   useSiteFonts()
   const { pathname } = useLocation()
+  const navigationType = useNavigationType()
   useEffect(() => trackPageView(pathname), [pathname])
-  // Not where the cart already is, or where the order is placed or followed.
-  const showCartBar = cartCount > 0 && pathname !== '/cart' && pathname !== '/checkout' && !pathname.startsWith('/track/')
+  // The cart shortcut and the first-visit area question stay away from where the order is placed or followed.
+  const ordering = pathname === '/checkout' || pathname.startsWith('/track/')
+  const showCartBar = cartCount > 0 && pathname !== '/cart' && !ordering
 
-  // Mobile menu: open for the page it was opened on, so any route change closes it without extra code.
-  const [openAt, setOpenAt] = useState<string | null>(null)
-  const menuOpen = openAt === pathname
-  const toggle = useRef<HTMLButtonElement>(null)
-  const panel = useRef<HTMLDivElement>(null)
-  const closeMenu = () => {
-    setOpenAt(null)
-    toggle.current?.focus()
-  }
-
-  // While it is open: focus moves in, Escape closes it, the page behind stops scrolling, and widening the window to
-  // the desktop bar closes it so the scroll lock cannot be left on.
+  // A new page starts at its top; a link to a part of a page (#...) scrolls itself, and Back keeps the browser's place.
   useEffect(() => {
-    if (!menuOpen) return
-    const onKey = (event: KeyboardEvent) => {
-      if (event.key !== 'Escape') return
-      setOpenAt(null)
-      toggle.current?.focus()
-    }
-    const desktop = window.matchMedia('(min-width: 48rem)')
-    const onWide = () => {
-      if (desktop.matches) setOpenAt(null)
-    }
-    document.addEventListener('keydown', onKey)
-    desktop.addEventListener('change', onWide)
-    document.body.style.overflow = 'hidden'
-    panel.current?.querySelector<HTMLElement>('a, button')?.focus()
-    return () => {
-      document.removeEventListener('keydown', onKey)
-      desktop.removeEventListener('change', onWide)
-      document.body.style.overflow = ''
-    }
-  }, [menuOpen])
+    if (navigationType !== 'POP' && !window.location.hash) window.scrollTo(0, 0)
+  }, [pathname, navigationType])
 
   const phoneLink = phone && (
-    <a href={`tel:+${phone}`} className="flex min-h-11 items-center gap-2 rounded-full bg-raised px-4 font-medium ltr:tracking-[0.08em]">
+    <a href={`tel:+${phone}`} className="flex min-h-11 min-w-11 items-center justify-center gap-2 rounded-full bg-raised font-medium ltr:tracking-[0.08em] xl:px-4">
       <PhoneCall aria-hidden className="size-4 text-brand-deep" />
-      <span dir="ltr">{phoneLabel(phone)}</span>
+      <span dir="ltr" className="max-xl:sr-only">{phoneLabel(phone)}</span>
     </a>
   )
 
@@ -125,87 +100,38 @@ export function CustomerLayout() {
       {/* Spans the whole window like a shop's top bar and stays visible; the page below stays in the reading column.
           The lace trim is inside so sticky parts of the page stop below it. */}
       <header ref={header} className="sticky top-0 z-20 [&_:focus-visible]:outline-ink">
-        <div className="flex min-h-[76px] flex-wrap items-center gap-x-4 gap-y-2 bg-brand px-(--page-pad) py-3 max-md:flex-nowrap max-md:gap-x-2">
-          <Link to="/" aria-label={t('brand')} className="inline-flex min-h-11 min-w-0 items-center">
-            <Wordmark />
-          </Link>
-          {/* Below 768 px the links move into the menu; the cart stays one tap away with its count. */}
-          <div className="ms-auto flex items-center gap-1 md:hidden">
-            <NavLink
-              to="/cart"
-              className={({ isActive }) => `relative flex size-11 items-center justify-center rounded-full ${isActive ? 'bg-surface' : 'hover:bg-surface/50'}`}
-            >
-              <ShoppingBag aria-hidden className="size-6" />
-              <span className="sr-only">{t('nav.cart')}</span>
-              {cartCount > 0 && (
-                <span className="absolute -end-1 -top-1 min-w-5 rounded-full bg-ink px-1.5 text-center text-xs leading-5 font-medium text-surface">{cartCount}</span>
-              )}
-            </NavLink>
-            <button
-              ref={toggle}
-              type="button"
-              aria-label={t(menuOpen ? 'nav.closeMenu' : 'nav.openMenu')}
-              aria-expanded={menuOpen}
-              aria-controls="mobile-menu"
-              onClick={() => (menuOpen ? closeMenu() : setOpenAt(pathname))}
-              className="flex size-11 items-center justify-center rounded-full hover:bg-surface/50"
-            >
-              {menuOpen ? <X aria-hidden className="size-6" /> : <Menu aria-hidden className="size-6" />}
-            </button>
+        <div className="bg-brand">
+          {/* Brand, then the pages in the middle and the cart at the far end. Below 768 px the pages and the cart
+              are in the tab bar at the bottom of the screen. */}
+          <div className="mx-auto flex min-h-[60px] max-w-[80rem] items-center gap-2 px-(--page-pad) py-2 md:grid md:min-h-[76px] md:grid-cols-[1fr_auto_1fr]">
+            <Link to="/" aria-label={t('brand')} className="inline-flex min-h-11 shrink-0 items-center justify-self-start">
+              <Wordmark />
+            </Link>
+            <nav aria-label={t('nav.main')} className="hidden items-center gap-1 md:flex">
+              <NavLink to="/" end className={pillClass}>
+                {t('nav.home')}
+              </NavLink>
+              <NavLink to="/menu" className={pillClass}>
+                {t('nav.menu')}
+              </NavLink>
+            </nav>
+            <div className="flex min-w-0 flex-1 items-center justify-end gap-1.5 md:min-w-max md:gap-2">
+              <AreaPicker autoOpen={!ordering}>
+                <LanguageSwitch />
+              </AreaPicker>
+              <LanguageSwitch />
+              {/* On phones the call button is in the tab bar. */}
+              <div className="hidden md:block">{phoneLink}</div>
+              <NavLink to="/cart" className={(state) => `${pillClass(state)} gap-1 border border-ink max-md:hidden`}>
+                {t('nav.cart')}
+                {cartCount > 0 && (
+                  <span className="rounded-full bg-ink px-2 text-sm font-medium text-surface">{cartCount}</span>
+                )}
+              </NavLink>
+            </div>
           </div>
-          <nav aria-label={t('nav.main')} className="ms-auto hidden items-center gap-1 md:flex">
-            <NavLink to="/" end className={pillClass}>
-              {t('nav.home')}
-            </NavLink>
-            <NavLink to="/menu" className={pillClass}>
-              {t('nav.menu')}
-            </NavLink>
-            <NavLink to="/cart" className={pillClass}>
-              {t('nav.cart')}
-              {cartCount > 0 && (
-                <span className="ms-1 rounded-full bg-ink px-2 text-sm font-medium text-surface">{cartCount}</span>
-              )}
-            </NavLink>
-          </nav>
-          <div className="hidden md:block">
-            <LanguageSwitch />
-          </div>
-          {/* The phone is in the hero and footer too; on phones it lives in the menu. */}
-          <div className="hidden md:block">{phoneLink}</div>
         </div>
         <LaceTrim />
-
-        {/* Mobile menu: drops in under the lace, full width, scrolls inside if the screen is short. Tapping a link, the
-            language button or the dimmed page closes it. */}
-        <div hidden={!menuOpen} aria-hidden onClick={closeMenu} className="fixed inset-0 -z-10 bg-ink/40 md:hidden" />
-        <div
-          id="mobile-menu"
-          ref={panel}
-          hidden={!menuOpen}
-          onClick={(event) => {
-            if ((event.target as HTMLElement).closest('a, button')) closeMenu()
-          }}
-          className="absolute inset-x-0 top-full max-h-[calc(100dvh-var(--header-h))] overflow-y-auto overscroll-contain bg-brand px-(--page-pad) pt-2 pb-5 motion-safe:animate-menu-down md:hidden"
-        >
-          <nav aria-label={t('nav.main')} className="flex flex-col gap-1">
-            <NavLink to="/" end className={menuLinkClass}>
-              {t('nav.home')}
-            </NavLink>
-            <NavLink to="/menu" className={menuLinkClass}>
-              {t('nav.menu')}
-            </NavLink>
-            <NavLink to="/cart" className={menuLinkClass}>
-              {t('nav.cart')}
-              {cartCount > 0 && <span className="ms-2 rounded-full bg-ink px-2 text-sm font-medium text-surface">{cartCount}</span>}
-            </NavLink>
-          </nav>
-          <div className="mt-3 flex flex-col gap-3">
-            <div className="[&>button]:w-full [&>button]:justify-start [&>button]:px-5">
-              <LanguageSwitch />
-            </div>
-            {phoneLink && <div className="[&>a]:min-h-12 [&>a]:w-full [&>a]:px-5">{phoneLink}</div>}
-          </div>
-        </div>
       </header>
 
       <main className="mx-auto w-full max-w-[120rem] flex-1 px-(--page-pad) py-6">
@@ -215,9 +141,9 @@ export function CustomerLayout() {
       <InfoPanel />
 
       {/* Extra room at the bottom while the cart bar floats there, so it never covers the footer links. */}
-      <footer className={`border-t-8 border-dotted border-gold bg-brand [&_:focus-visible]:outline-ink ${showCartBar ? 'pb-[calc(6rem+env(safe-area-inset-bottom))]' : 'pb-[env(safe-area-inset-bottom)]'}`}>
+      <footer className={`border-t-8 border-dotted border-gold bg-brand [&_:focus-visible]:outline-ink max-md:pb-[calc(4.5rem+env(safe-area-inset-bottom))] ${showCartBar ? 'md:pb-[calc(6rem+env(safe-area-inset-bottom))]' : 'md:pb-[env(safe-area-inset-bottom)]'}`}>
         {/* Below 1024 px everything stacks and centres: name, links (two even columns on phones), then the icons. */}
-        <div className="mx-auto flex min-h-16 max-w-[120rem] flex-col items-center gap-y-3 px-(--page-pad) py-5 text-center lg:flex-row lg:flex-wrap lg:gap-x-6 lg:gap-y-2 lg:py-3 lg:text-start">
+        <div className="mx-auto flex min-h-16 max-w-[80rem] flex-col items-center gap-y-3 px-(--page-pad) py-5 text-center lg:flex-row lg:flex-wrap lg:gap-x-6 lg:gap-y-2 lg:py-3 lg:text-start">
           {/* The English wordmark in both languages (no Urdu name here); lang and the fixed font keep it right on Urdu pages. */}
           <Link to="/" lang="en" className="inline-flex min-h-11 items-center font-[Cormorant_Garamond] text-xl font-semibold uppercase tracking-[0.12em]">
             {t('brand', { lng: 'en' })}
@@ -255,7 +181,33 @@ export function CustomerLayout() {
           </a>
         </p>
       </footer>
+      <nav aria-label={t('nav.main')} className="fixed inset-x-0 bottom-0 z-30 flex border-t-4 border-dotted border-gold bg-brand pb-[env(safe-area-inset-bottom)] md:hidden [&_:focus-visible]:outline-ink">
+        <NavLink to="/" end className={tabClass}>
+          <House aria-hidden className="size-5" />
+          {t('nav.home')}
+        </NavLink>
+        <NavLink to="/menu" className={tabClass}>
+          <UtensilsCrossed aria-hidden className="size-5" />
+          {t('nav.menu')}
+        </NavLink>
+        <NavLink to="/cart" className={tabClass}>
+          <span className="relative">
+            <ShoppingBag aria-hidden className="size-5" />
+            {cartCount > 0 && (
+              <span className="absolute -end-3 -top-2 min-w-5 rounded-full bg-ink px-1.5 text-center font-[Jost] text-xs leading-5 text-surface">{cartCount}</span>
+            )}
+          </span>
+          {t('nav.cart')}
+        </NavLink>
+        {phone && (
+          <a href={`tel:+${phone}`} className={tabClass({ isActive: false })}>
+            <PhoneCall aria-hidden className="size-5" />
+            {t('home.call')}
+          </a>
+        )}
+      </nav>
       {showCartBar && <CartBar />}
+      <CartNotice />
     </div>
   )
 }

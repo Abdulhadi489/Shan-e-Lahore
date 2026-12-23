@@ -98,10 +98,12 @@ Using an AI assistant? Point it at `AGENTS.md`; it reads `CLAUDE.md`, the projec
 
 | File | What it is |
 | --- | --- |
-| `home/HomePage.tsx` | Home: full-width video hero with the open/closed status, headline and buttons centred, deals, categories, popular dishes, how ordering works, hours, delivery charges, map on request |
-| `home/HeroVideo.tsx` | The shop video filling the hero behind the centred headline, with a dark wash (poster for reduced motion or blocked autoplay) |
+| `home/HomePage.tsx` | Home: hero (words beside the shop video), four category tiles, deals, three popular dishes |
+| `home/HeroVideo.tsx` | The shop video filling its side of the hero (poster for reduced motion or blocked autoplay) |
 | `menu/useMenu.ts` | Loads the whole menu in one request |
-| `menu/MenuPage.tsx` | Menu with the sticky category bar and dish cards |
+| `menu/MenuPage.tsx` | Menu with the category bar or side column, search and dish cards (`menuFilter.ts`, tested) |
+| `location/areas.ts` | Lahore areas with approximate centres and the chosen one, kept in the browser (tested); checkout opens its map there |
+| `location/AreaPicker.tsx` | The header's area button and the first-visit area dialog |
 | `menu/ItemDialog.tsx` | The dish pop-up: size and add-on choices, quantity, add to cart (staff reuse it when editing an order) |
 | `menu/SidesRow.tsx` | "Add with your order" one-tap sides (naan, raita…) |
 | `checkout/cart.ts` | The cart, kept in the browser (dish choices only, never customer details), and `cartSubtotal` (tested in `cart.test.ts`) |

@@ -6,9 +6,7 @@
     "home": "Home",
     "info": "Information",
     "menu": "Menu",
-    "cart": "Cart",
-    "openMenu": "Open menu",
-    "closeMenu": "Close menu"
+    "cart": "Cart"
   },
   "footer": {
     "builtBy": "Website by"
@@ -26,6 +24,7 @@
     "notFound": "Page not found"
   },
   "cart": {
+    "added": "{{name}} added to cart",
     "goToCheckout": "Go to checkout",
     "viewCart": "View cart",
     "empty": "Your cart is empty.",
@@ -37,12 +36,26 @@
     "unavailable": "No longer available. Remove it to continue.",
     "unknownItem": "Removed from the menu"
   },
+  "area": {
+    "title": "Where should we deliver?",
+    "help": "Pick your area and the checkout map opens there. Your map pin sets the delivery charge.",
+    "city": "City",
+    "lahore": "Lahore",
+    "area": "Area",
+    "select": "Select your area",
+    "confirm": "Confirm area",
+    "skip": "Skip for now",
+    "choose": "Your area",
+    "current": "Delivery area"
+  },
   "notFound": {
     "body": "This page doesn't exist.",
     "goHome": "Go to the home page"
   },
   "price": "Rs {{amount}}",
   "menu": {
+    "intro": "Browse by category or search for a dish.",
+    "categoriesTitle": "Categories",
     "categories": "Menu categories",
     "from": "from {{price}}",
     "soldOut": "Sold out",
@@ -50,9 +63,13 @@
     "loading": "Loading the menu…",
     "error": "Couldn't load the menu. Check your connection and try again.",
     "retry": "Try again",
-    "empty": "The menu is empty right now."
+    "empty": "The menu is empty right now.",
+    "all": "All",
+    "search": "Search dishes",
+    "noMatches": "No matching dishes. Try another search or category."
   },
   "item": {
+    "addShort": "Add",
     "close": "Close",
     "size": "Size",
     "required": "Required",
@@ -67,7 +84,7 @@
     "addWithPrice": "Add to cart · {{price}}"
   },
   "home": {
-    "order": "Order now",
+    "order": "Explore the menu",
     "call": "Call",
     "whatsapp": "WhatsApp",
     "openNow": "Open now · closes at {{time}}",
@@ -76,21 +93,14 @@
     "closedOpensOn": "Closed now · opens {{day}} at {{time}}",
     "deliveryPaused": "Delivery is paused right now. Please check back soon.",
     "deals": "Deals",
-    "popular": "Popular dishes",
+    "popular": "From the menu",
     "hours": "Opening hours",
     "closedDay": "Closed",
-    "headline": "Halwa puri to karahi, delivered hot",
-    "subhead": "Order online from our full menu. We call to confirm every order before the kitchen starts.",
-    "browse": "Browse the menu",
-    "dishCount_one": "{{count}} dish",
-    "dishCount_other": "{{count}} dishes",
-    "how": "How ordering works",
-    "stepOrder": "Order online",
-    "stepOrderBody": "Choose your dishes, drop a pin on the map, and pay cash on delivery or by transfer.",
-    "stepCall": "We call to confirm",
-    "stepCallBody": "Our staff call you to check the order and address before cooking starts.",
-    "stepDeliver": "Our rider delivers",
-    "stepDeliverBody": "The restaurant's own riders bring your order to your door.",
+    "kicker": "From the Shan-e-Lahore kitchen",
+    "headline": "What are you craving today?",
+    "subhead": "Karahi, tandoor favourites and a proper Lahori nashta.",
+    "browse": "Browse by category",
+    "fullMenu": "Full menu",
     "findUs": "Find us",
     "mapLoading": "Loading the map…"
   },
@@ -317,7 +327,7 @@
       },
       {
         "heading": "On your phone",
-        "body": "You don't need an account. The site keeps only your language and the dishes in your cart, in your own browser. Apart from the measuring cookies of Meta and Google Analytics (see Services we use), there are no advertising cookies."
+        "body": "You don't need an account. The site keeps only your language, your delivery area and the dishes in your cart, in your own browser. Apart from the measuring cookies of Meta and Google Analytics (see Services we use), there are no advertising cookies."
       },
       {
         "heading": "Services we use",
@@ -333,7 +343,7 @@
       },
       {
         "heading": "What stays in your browser",
-        "body": "The site keeps two things in your own browser: your language and the dishes in your cart. It does not keep your name, phone number or address there, and apart from the measuring cookies of Meta and Google Analytics, it uses no advertising cookies."
+        "body": "The site keeps three things in your own browser: your language, the delivery area you picked (or that you skipped it) and the dishes in your cart. It does not keep your name, phone number, address or map pin there, and apart from the measuring cookies of Meta and Google Analytics, it uses no advertising cookies."
       },
       {
         "heading": "Questions",
