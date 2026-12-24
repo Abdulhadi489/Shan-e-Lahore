@@ -28,7 +28,7 @@ export function CartNotice() {
   }, [added])
 
   return (
-    <div role="status" className="pointer-events-none fixed inset-x-3 bottom-[calc(5rem+env(safe-area-inset-bottom))] z-40 flex justify-center md:justify-end">
+    <div role="status" className="pointer-events-none fixed inset-x-3 bottom-[calc(5rem+env(safe-area-inset-bottom))] max-md:bottom-[calc(8.5rem+env(safe-area-inset-bottom))] z-40 flex justify-center md:justify-end">
       {added && added !== expired && <AddedDish itemId={added.itemId} />}
     </div>
   )

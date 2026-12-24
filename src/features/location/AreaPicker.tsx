@@ -1,6 +1,6 @@
 import { useEffect, useRef, type FormEvent, type ReactNode } from 'react'
 import { useTranslation } from 'react-i18next'
-import { MapPin } from 'lucide-react'
+import { ChevronDown, MapPin } from 'lucide-react'
 import { localized } from '../../i18n'
 import { areas, chooseArea, skipArea, useArea, useAreaChoice } from './areas'
 
@@ -33,13 +33,14 @@ export function AreaPicker({ autoOpen, children }: { autoOpen: boolean; children
         type="button"
         aria-haspopup="dialog"
         onClick={() => dialog.current?.showModal()}
-        className="flex min-h-11 min-w-11 items-center justify-center gap-1 rounded-full text-sm font-medium hover:bg-surface/50"
+        className="flex min-h-11 min-w-11 items-center justify-center gap-1 rounded-full text-sm font-medium hover:bg-surface/50 max-[399px]:text-xs lg:gap-2 lg:text-[1.1875rem] lg:font-bold lg:text-raised lg:rtl:text-2xl"
       >
-        <MapPin aria-hidden className="size-4 shrink-0 md:size-5" />
+        <MapPin aria-hidden className="size-4 shrink-0 min-[360px]:max-[419px]:hidden md:size-5" />
         <span className="sr-only">{t('area.current')}: </span>
         <span className="max-w-32 truncate max-[359px]:sr-only">
           {area ? localized(lng, area.name_en, area.name_ur) : t('area.choose')}
         </span>
+        <ChevronDown aria-hidden className="size-4 shrink-0" />
       </button>
 
       <dialog

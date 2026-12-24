@@ -3,6 +3,8 @@
 /* Regular weight only: Nastaliq has no real bold, and each weight is 156 KB. */
 @import '@fontsource/noto-nastaliq-urdu/arabic-400.css';
 @import '@fontsource/cormorant-garamond/latin-600.css';
+/* Only the hero's "Lahore.". */
+@import '@fontsource/cormorant-garamond/latin-600-italic.css';
 @import '@fontsource/jost/latin-400.css';
 @import '@fontsource/jost/latin-500.css';
 /* Only the header wordmark, like the shop's signboard letters. */
@@ -86,6 +88,10 @@ html[lang='ur'] .heritage {
   @media (width < 48rem) {
     html {
       scroll-padding-bottom: calc(4.5rem + env(safe-area-inset-bottom));
+    }
+    /* With the View cart bar above the tab bar, further up still. */
+    html:has([data-cart-bar]) {
+      scroll-padding-bottom: calc(8.5rem + env(safe-area-inset-bottom));
     }
   }
 

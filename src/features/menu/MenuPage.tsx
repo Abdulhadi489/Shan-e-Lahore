@@ -134,7 +134,7 @@ export function MenuPage() {
       {menu.data && menu.data.length > 0 && (
         // Categories: a swipeable row above the dishes on phones, a side column from 768 px.
         <div ref={top} className="mt-2 scroll-mt-(--header-h) md:mt-6 md:grid md:grid-cols-[12rem_minmax(0,1fr)] md:items-start md:gap-7">
-          <nav aria-label={t('menu.categories')} className="sticky top-(--header-h) z-10 -mx-(--page-pad) overflow-x-auto scrollbar-none border-b border-line bg-surface px-(--page-pad) py-2 md:top-[calc(var(--header-h)+1rem)] md:-m-1 md:max-h-[calc(100dvh-var(--header-h)-6rem)] md:overflow-y-auto md:border-0 md:bg-transparent md:p-1">
+          <nav aria-label={t('menu.categories')} className="sticky top-(--header-h) z-10 -mx-(--page-pad) overflow-x-auto scrollbar-none border-b border-line bg-surface px-(--page-pad) py-2 md:top-[calc(var(--header-h)+1rem)] md:-m-1 md:max-h-[calc(100dvh-var(--header-h)-6rem)] md:overflow-y-auto md:scrollbar-thin md:border-0 md:bg-transparent md:p-1">
             <p aria-hidden className="mb-2 px-4 font-medium max-md:hidden">{t('menu.categoriesTitle')}</p>
             <ul className="flex gap-2 whitespace-nowrap md:flex-col md:gap-1 md:whitespace-normal">
               <li>

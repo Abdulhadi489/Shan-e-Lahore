@@ -83,7 +83,7 @@ Using an AI assistant? Point it at `AGENTS.md`; it reads `CLAUDE.md`, the projec
 | File | What it is |
 | --- | --- |
 | `AppRoutes.tsx` | Every customer address (`/`, `/menu`, `/cart`, `/checkout`, `/track/:token`, info pages) and `/admin` |
-| `CustomerLayout.tsx` | Orange top bar (brand, Home, Menu, Cart, language, phone; full width, stays visible) with the folk-art border under it, the skyline background, the page column, orange footer band with the info links; exports `navLinkClass`, used by the staff menu |
+| `CustomerLayout.tsx` | Orange top bar (brand, Home, Menu, Deals, area, language, phone, Cart; full width, stays visible) with the folk-art border under it, the skyline background, the page column, orange footer band with the info links; exports `navLinkClass`, used by the staff menu |
 | `SkylineBackdrop.tsx` | Cream page with the gold mosque sketch, fixed behind every customer page |
 | `PageTitle.tsx` | Page heading with the Urdu page name beside it (English pages only) |
 | `CartBar.tsx` | Floating "View cart" bar (count, subtotal) while the cart has dishes; hidden on cart, checkout and tracking |
@@ -98,8 +98,8 @@ Using an AI assistant? Point it at `AGENTS.md`; it reads `CLAUDE.md`, the projec
 
 | File | What it is |
 | --- | --- |
-| `home/HomePage.tsx` | Home: hero (words beside the shop video), four category tiles, deals, three popular dishes |
-| `home/HeroVideo.tsx` | The shop video filling its side of the hero (poster for reduced motion or blocked autoplay) |
+| `home/HomePage.tsx` | Home: hero (headline beside the karahi photo), every category in a swipeable row, deals, popular dishes, about text beside the shop video, how ordering works |
+| `home/ShopVideo.tsx` | The shop video in its box low on Home (poster for reduced motion or blocked autoplay) |
 | `menu/useMenu.ts` | Loads the whole menu in one request |
 | `menu/MenuPage.tsx` | Menu with the category bar or side column, search and dish cards (`menuFilter.ts`, tested) |
 | `location/areas.ts` | Lahore areas with approximate centres and the chosen one, kept in the browser (tested); checkout opens its map there |
