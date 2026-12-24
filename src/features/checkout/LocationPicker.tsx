@@ -27,6 +27,15 @@ function FollowPin({ pin, version }: { pin: Pin | null; version: number }) {
   return null
 }
 
+// Opens the map on the customer's chosen area, without placing the pin: only they can do that.
+function FollowArea({ area }: { area: Pin | undefined }) {
+  const map = useMap()
+  useEffect(() => {
+    if (area) map.setView(area, 15)
+  }, [map, area])
+  return null
+}
+
 function CentreButton({ onChange }: { onChange: (pin: Pin) => void }) {
   const { t } = useTranslation()
   const map = useMap()
@@ -54,10 +63,12 @@ export function LocationPicker({
   branch,
   pin,
   onChange,
+  area,
 }: {
   branch: Pin
   pin: Pin | null
   onChange: (pin: Pin) => void
+  area?: Pin
 }) {
   const { t } = useTranslation()
   const [locating, setLocating] = useState(false)
@@ -112,6 +123,7 @@ export function LocationPicker({
               }}
             />
           )}
+          <FollowArea area={area} />
           <ClickToPlace onChange={onChange} />
           <FollowPin pin={pin} version={followVersion} />
           <CentreButton onChange={onChange} />

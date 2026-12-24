@@ -19,6 +19,12 @@ Live (dev data): https://www.shanelahore.com (cPanel hosting since 11 Nov), back
 | 3. Admin and order handling | **Done and live on dev (17 Oct)**: Live Orders, availability, settings and staff accounts, menu with photos and banners, delivery, customers, discount codes, reports, editing orders. Tested locally; next the team clicks through on dev with real logins and enters the restaurant's real content |
 | 4. Hardening and launch | Not started |
 
+**23 December (on `Khan-Branch`):** mobile-first redesign of the customer pages, Home and Menu laid out like the client's interactive preview, a Lahore delivery-area picker and an "added to cart" notice. To do: review the new Urdu strings (person), restaurant checks the area list and centres in `src/features/location/areas.ts`.
+
+**24 December (on `Khan-Branch`):** Home and header restyled to the client's mockup, shop video moved lower, WhatsApp icon in the footer (shows only when Settings has a WhatsApp number; the local seed has none). To do: a person reviews the new Urdu strings (`home.headline`, `headlineAccent`, `subhead`, `fullMenu`, `area.choose`, `aboutText`), and the restaurant supplies a real food photo to replace `src/assets/hero-karahi.webp` (a generated-looking mockup crop).
+
+**23 December:** `react-router` 8.4.0 to 8.5.3 for the two advisories that failed `npm audit` in CI. 8.5.5 is newer but under 14 days old.
+
 ## Milestone checklists
 
 Tick items as they land. Items come from `CLAUDE.md` section 15 and `docs/spec.md`.

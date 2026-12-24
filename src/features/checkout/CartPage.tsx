@@ -62,7 +62,7 @@ export function CartPage() {
     <>
       {title}
       {heading}
-      <div className="relative mx-auto -mt-10 flex max-w-[760px] flex-col gap-8">
+      <div className="relative mx-auto -mt-4 flex md:-mt-10 max-w-[760px] flex-col gap-8">
         <div className="surface-panel min-w-0">
           <ul className="flex flex-col divide-y divide-dashed divide-line border-b border-dashed border-line">
             {rows.map(({ line, key, item, unit }) => {
