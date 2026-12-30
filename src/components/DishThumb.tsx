@@ -1,12 +1,12 @@
 import { useState } from 'react'
 import { menuImageUrl } from '../lib/images'
 
-// Arch-topped dish photo for the cart and checkout rows. The picture comes from the menu data by dish id; with no
-// photo, or if it fails to load, the espresso arch of the menu cards stands in, so there is never a broken-image icon.
+// Rounded dish photo for the cart and checkout rows. The picture comes from the menu data by dish id; with no
+// photo, or if it fails to load, the gradient block of the menu cards stands in, so there is never a broken-image icon.
 // The photo is decoration (the dish name is beside it), so it has no alt text.
 export function DishThumb({ imagePath, className }: { imagePath: string | null | undefined; className: string }) {
   const [failed, setFailed] = useState(false)
-  const shape = `${className} shrink-0 rounded-t-full rounded-b-control`
+  const shape = `${className} shrink-0 rounded-control`
   return imagePath && !failed ? (
     <img
       src={menuImageUrl(imagePath, 'card')}

@@ -52,6 +52,9 @@
    --font-heading-en, --font-body-en, --font-heading-ur and --font-body-ur are set from src/lib/fonts.ts when the
    Super Admin picks other fonts in Settings; while they are unset, the fallbacks below are the original fonts. */
 .heritage {
+  /* Rounder cards and fields than the staff screens. */
+  --radius-control: 0.75rem;
+  --radius-card: 1.25rem;
   --font-heading: var(--font-heading-en, 'Cormorant Garamond', ui-serif, Georgia, serif);
   font-family: var(--font-body-en, 'Jost', var(--font-sans));
 }
@@ -160,6 +163,18 @@ html[lang='ur'] .heritage {
     height: 44px;
     line-height: 44px;
   }
+}
+
+/* The customer site's pill buttons: filled for the main action, light for the rest. Inside the espresso cards
+   (.heritage-dark) the colour names are turned light, so buttons there pick their own colours. */
+@utility btn {
+  @apply inline-flex min-h-12 cursor-pointer items-center justify-center gap-2 rounded-full px-6 py-2 text-center font-medium active:scale-[0.98] disabled:cursor-not-allowed disabled:opacity-60;
+}
+@utility btn-primary {
+  @apply btn bg-brand-deep text-raised hover:bg-espresso;
+}
+@utility btn-secondary {
+  @apply btn border border-line bg-peach text-ink hover:border-brand-deep;
 }
 
 /* Card grids add a column whenever there is room (like a video site's grid); one column on small phones. */

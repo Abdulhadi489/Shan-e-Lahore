@@ -8,7 +8,7 @@ import { timeLabel } from '../../lib/format'
 import { menuImageUrl } from '../../lib/images'
 import { ItemDialog } from './ItemDialog'
 import { useMenu, type MenuItem } from './useMenu'
-import { filterMenu } from './menuFilter'
+import { dealParts, filterMenu } from './menuFilter'
 
 function isSoldOut(item: MenuItem) {
   return !item.is_available || (item.variants.length > 0 && item.variants.every((v) => !v.is_available))
@@ -34,55 +34,100 @@ export function DishPhoto({ imagePath, sizes, className }: { imagePath: string |
   )
 }
 
-export function ItemCard({ item, onSelect }: { item: MenuItem; onSelect: (item: MenuItem) => void }) {
+// The whole card opens the dish; the "+ Add to cart" pill only shows where to tap. On phones the card is a row with
+// the text first and the photo filling the row's height at the end (mirrored in Urdu), so several dishes fit.
+// large: the home page's deal cards, photo on top at every width, contents as bullets.
+export function ItemCard({ item, onSelect, large = false }: { item: MenuItem; onSelect: (item: MenuItem) => void; large?: boolean }) {
   const { t, i18n } = useTranslation()
   const lng = i18n.language
   const soldOut = isSoldOut(item)
   const lowest = item.variants.length > 0 ? Math.min(...item.variants.map((v) => v.price)) : item.base_price
-  const price = t('price', { amount: formatAmount(lowest) })
+  const amount = t('price', { amount: formatAmount(lowest) })
+  const price = item.variants.length > 1 ? t('menu.from', { price: amount }) : amount
+  const description = item.description_en ? localized(lng, item.description_en, item.description_ur) : ''
+  const deal = item.is_deal ? dealParts(description) : null
+  const badge = deal?.serves ? t('home.serves', { people: deal.serves }) : item.is_featured && !item.is_deal ? t('home.popular') : null
 
-  // The whole card opens the dish; the "+ Add" pill only shows where to tap. On phones the card is a row with the
-  // text first and the photo filling the row's height at the end (mirrored in Urdu), so several dishes fit.
   return (
     <button
       type="button"
       onClick={() => onSelect(item)}
       // Outside its serving hours the dish still opens, so the pop-up can say when it can be ordered.
       disabled={soldOut && !item.servedHours}
-      className="flex h-full w-full overflow-hidden rounded-card border border-line bg-raised text-start hover:border-brand-deep disabled:cursor-not-allowed max-sm:min-h-25 max-sm:flex-row-reverse sm:flex-col"
+      className={`group flex h-full w-full overflow-hidden rounded-card border border-line bg-raised text-start hover:border-brand-deep disabled:cursor-not-allowed ${large ? 'flex-col' : 'max-sm:min-h-28 max-sm:flex-row-reverse sm:flex-col'}`}
     >
-      <DishPhoto imagePath={item.image_path} sizes="(max-width: 40rem) 6.5rem, 24rem" className="max-sm:w-26 max-sm:shrink-0 sm:aspect-[2/1] sm:w-full" />
-      <span className="flex min-w-0 flex-1 flex-col gap-1 p-2.5 sm:p-3">
-        <span className="font-heading text-lg leading-snug font-semibold sm:text-xl">{localized(lng, item.name_en, item.name_ur)}</span>
-        {item.description_en && (
-          <span className="text-sm text-ink-muted max-sm:line-clamp-1">{localized(lng, item.description_en, item.description_ur)}</span>
+      <span className={`relative flex ${large ? '' : 'max-sm:w-28 max-sm:shrink-0'}`}>
+        <DishPhoto
+          imagePath={item.image_path}
+          sizes={large ? '(max-width: 48rem) 100vw, 32rem' : '(max-width: 40rem) 7rem, 24rem'}
+          className={large ? 'aspect-[2/1] w-full md:aspect-[16/10]' : 'w-full sm:aspect-[4/3]'}
+        />
+        {badge && (
+          <span className="absolute start-2 top-2 rounded-full bg-brand-deep px-2 text-xs leading-6 font-medium whitespace-nowrap text-raised rtl:leading-8 ltr:uppercase ltr:tracking-wider">
+            {badge}
+          </span>
         )}
-        {/* Price and button share one row on every card. */}
-        <span className="mt-auto flex flex-wrap items-center justify-between gap-x-2 gap-y-1 pt-1 font-medium">
+      </span>
+      <span className={`flex min-w-0 flex-1 flex-col gap-1 p-2.5 ${large ? 'sm:p-5' : 'sm:p-4'}`}>
+        <span className="flex flex-wrap items-start justify-between gap-x-3">
+          <span className={`font-heading leading-snug font-semibold ${large ? 'text-xl sm:text-3xl' : 'text-lg sm:text-xl'}`}>
+            {localized(lng, item.name_en, item.name_ur)}
+          </span>
+          {(item.servedHours || !soldOut) && <span className={`ms-auto font-medium whitespace-nowrap text-brand-deep ${large ? '' : 'max-sm:hidden'}`}>{price}</span>}
+        </span>
+        {large && deal && deal.contents.length > 0 ? (
+          <span className="grid grid-cols-2 gap-x-3 ps-4 text-sm text-ink-muted">
+            {deal.contents.map((part) => (
+              <span key={part} className="list-item list-disc marker:text-brand-deep">{part}</span>
+            ))}
+          </span>
+        ) : (
+          description && <span className="line-clamp-2 text-sm text-ink-muted max-sm:line-clamp-1">{description}</span>
+        )}
+        {/* On phones the small cards put the price and a short button on one row, so two dishes fit on a screen. */}
+        <span className={`mt-auto block pt-1 sm:pt-3 ${large ? '' : 'max-sm:flex max-sm:flex-wrap max-sm:items-center max-sm:justify-between max-sm:gap-x-2'}`}>
+          {!large && (item.servedHours || !soldOut) && <span className="font-medium whitespace-nowrap text-brand-deep sm:hidden">{price}</span>}
           {item.servedHours ? (
             // Outside its serving hours (Desi Nashta): still on show with its price, but it can't be added yet.
-            <>
-              {item.variants.length > 1 ? t('menu.from', { price }) : price}
-              <span className="text-sm text-ink-muted">
-                {t('menu.servedBetween', {
-                  from: timeLabel(lng, item.servedHours.from.slice(0, 5)),
-                  until: timeLabel(lng, item.servedHours.until.slice(0, 5)),
-                })}
-              </span>
-            </>
+            <span className="text-sm text-ink-muted">
+              {t('menu.servedBetween', {
+                from: timeLabel(lng, item.servedHours.from.slice(0, 5)),
+                until: timeLabel(lng, item.servedHours.until.slice(0, 5)),
+              })}
+            </span>
           ) : soldOut ? (
-            <span className="text-danger">{t('menu.soldOut')}</span>
+            <span className="font-medium text-danger">{t('menu.soldOut')}</span>
           ) : (
-            <>
-              {item.variants.length > 1 ? t('menu.from', { price }) : price}
-              <span aria-hidden className="rounded-full bg-brand px-3 py-1 text-sm whitespace-nowrap text-raised">
-                + {t('item.addShort')}
-              </span>
-            </>
+            <span
+              aria-hidden
+              className={`block rounded-full border border-brand-deep px-3 text-center text-xs font-medium ltr:uppercase ltr:tracking-[0.12em] ${large ? 'bg-brand-deep py-3 text-raised group-hover:bg-espresso' : 'py-1.5 max-sm:rtl:py-0 text-brand-deep group-hover:bg-brand-deep group-hover:text-raised sm:py-2.5'}`}
+            >
+              +{' '}
+              {large ? (
+                t('item.addWithPrice', { price })
+              ) : (
+                <>
+                  <span className="sm:hidden">{t('item.addShort')}</span>
+                  <span className="max-sm:hidden">{t('item.add')}</span>
+                </>
+              )}
+            </span>
           )}
         </span>
       </span>
     </button>
+  )
+}
+
+// Category pills with a count bubble, shared by the menu page and the home page.
+export const pillClass = (active: boolean) =>
+  `flex min-h-11 items-center justify-between gap-2 rounded-full border ps-4 pe-2 text-sm font-medium ${active ? 'border-brand-deep bg-brand-deep text-raised' : 'border-line bg-raised hover:border-brand-deep'}`
+
+export function PillCount({ active, count }: { active: boolean; count: number }) {
+  return (
+    <span className={`min-w-7 shrink-0 rounded-full px-2 text-center text-xs leading-6 ${active ? 'bg-raised text-ink' : 'bg-peach text-ink-muted'}`}>
+      {count}
+    </span>
   )
 }
 
@@ -107,9 +152,6 @@ export function MenuPage() {
     top.current?.querySelector('[aria-current]')?.scrollIntoView({ block: 'nearest', inline: 'nearest' })
   }, [loaded, hash])
 
-  const chipClass = (active: boolean) =>
-    `flex min-h-11 items-center rounded-control border px-4 text-sm font-medium ${active ? 'border-ink bg-brand text-ink md:border-transparent' : 'border-line bg-raised hover:border-brand-deep md:border-transparent md:bg-transparent md:hover:bg-raised'}`
-
   return (
     <div className="mx-auto w-full max-w-[75rem]">
       <title>{`${t('pages.menu')} · ${t('brand')}`}</title>
@@ -124,7 +166,7 @@ export function MenuPage() {
       {menu.isError && (
         <div role="alert" className="mt-4">
           <p>{t('menu.error')}</p>
-          <button type="button" onClick={() => void menu.refetch()} className="mt-2 min-h-11 rounded-full border border-ink px-5">
+          <button type="button" onClick={() => void menu.refetch()} className="btn-secondary mt-2">
             {t('menu.retry')}
           </button>
         </div>
@@ -133,19 +175,21 @@ export function MenuPage() {
 
       {menu.data && menu.data.length > 0 && (
         // Categories: a swipeable row above the dishes on phones, a side column from 768 px.
-        <div ref={top} className="mt-2 scroll-mt-(--header-h) md:mt-6 md:grid md:grid-cols-[12rem_minmax(0,1fr)] md:items-start md:gap-7">
+        <div ref={top} className="mt-2 scroll-mt-(--header-h) md:mt-6 md:grid md:grid-cols-[14rem_minmax(0,1fr)] md:items-start md:gap-7">
           <nav aria-label={t('menu.categories')} className="sticky top-(--header-h) z-10 -mx-(--page-pad) overflow-x-auto scrollbar-none border-b border-line bg-surface px-(--page-pad) py-2 md:top-[calc(var(--header-h)+1rem)] md:-m-1 md:max-h-[calc(100dvh-var(--header-h)-6rem)] md:overflow-y-auto md:scrollbar-thin md:border-0 md:bg-transparent md:p-1">
             <p aria-hidden className="mb-2 px-4 font-medium max-md:hidden">{t('menu.categoriesTitle')}</p>
             <ul className="flex gap-2 whitespace-nowrap md:flex-col md:gap-1 md:whitespace-normal">
               <li>
-                <Link to="/menu#all" replace aria-current={selectedId ? undefined : 'true'} className={chipClass(!selectedId)}>
+                <Link to="/menu#all" replace aria-current={selectedId ? undefined : 'true'} className={pillClass(!selectedId)}>
                   {t('menu.all')}
+                  <PillCount active={!selectedId} count={menu.data.reduce((sum, category) => sum + category.items.length, 0)} />
                 </Link>
               </li>
               {menu.data.map((category) => (
                 <li key={category.id}>
-                  <Link to={`/menu#category-${category.id}`} replace aria-current={category.id === selectedId ? 'true' : undefined} className={chipClass(category.id === selectedId)}>
+                  <Link to={`/menu#category-${category.id}`} replace aria-current={category.id === selectedId ? 'true' : undefined} className={pillClass(category.id === selectedId)}>
                     {localized(lng, category.name_en, category.name_ur)}
+                    <PillCount active={category.id === selectedId} count={category.items.length} />
                   </Link>
                 </li>
               ))}
@@ -153,7 +197,7 @@ export function MenuPage() {
           </nav>
 
           <div className="min-w-0">
-            <label className="mt-2 flex items-center gap-2 rounded-control border border-line bg-raised px-3 focus-within:outline-2 focus-within:outline-brand-deep md:mt-0">
+            <label className="mt-2 flex items-center gap-2 rounded-full border border-line bg-raised px-4 focus-within:outline-2 focus-within:outline-brand-deep md:mt-0">
               <Search aria-hidden className="size-5 shrink-0 text-ink-muted" />
               <span className="sr-only">{t('menu.search')}</span>
               <input
@@ -172,7 +216,7 @@ export function MenuPage() {
               <section key={category.id} className="mt-4 md:mt-6">
                 <h2 className="font-heading text-2xl font-semibold md:text-3xl">{localized(lng, category.name_en, category.name_ur)}</h2>
                 {/* Outside its serving hours a section stays fully readable; each card says when its dish can be ordered. */}
-                <ul className="mt-2 grid gap-2 sm:grid-cols-2 sm:gap-4 md:mt-3 lg:grid-cols-3">
+                <ul className="mt-2 grid gap-3 sm:grid-cols-2 sm:gap-4 md:mt-3 lg:grid-cols-3">
                   {category.items.map((item) => (
                     <li key={item.id}>
                       <ItemCard item={item} onSelect={setSelected} />

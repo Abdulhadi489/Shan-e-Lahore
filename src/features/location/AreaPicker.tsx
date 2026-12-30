@@ -33,7 +33,7 @@ export function AreaPicker({ autoOpen, children }: { autoOpen: boolean; children
         type="button"
         aria-haspopup="dialog"
         onClick={() => dialog.current?.showModal()}
-        className="flex min-h-11 min-w-11 items-center justify-center gap-1 rounded-full text-sm font-medium hover:bg-surface/50 max-[399px]:text-xs lg:gap-2 lg:text-[1.1875rem] lg:font-bold lg:text-raised lg:rtl:text-2xl"
+        className="flex min-h-11 min-w-11 items-center justify-center gap-1 rounded-full text-sm font-medium hover:bg-surface/50 max-[399px]:text-xs"
       >
         <MapPin aria-hidden className="size-4 shrink-0 min-[360px]:max-[419px]:hidden md:size-5" />
         <span className="sr-only">{t('area.current')}: </span>
@@ -71,7 +71,7 @@ export function AreaPicker({ autoOpen, children }: { autoOpen: boolean; children
               ))}
             </select>
           </label>
-          <button type="submit" className="mt-1 min-h-11 rounded-control bg-brand px-5 font-medium text-ink hover:bg-peach">
+          <button type="submit" className="btn-primary mt-1">
             {t('area.confirm')}
           </button>
           <div className="flex items-center justify-between gap-3">

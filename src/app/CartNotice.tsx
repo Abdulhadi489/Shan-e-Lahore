@@ -9,7 +9,7 @@ function AddedDish({ itemId }: { itemId: string }) {
   const item = useMenu().data?.flatMap((category) => category.items).find((i) => i.id === itemId)
   return (
     item && (
-      <p className="rounded-control bg-espresso px-3 py-2 text-sm font-medium text-raised shadow-lg">
+      <p className="rounded-control bg-espresso px-3 py-2 text-sm font-medium text-raised shadow-lg ring-1 ring-gold">
         {t('cart.added', { name: localized(i18n.language, item.name_en, item.name_ur) })}
       </p>
     )

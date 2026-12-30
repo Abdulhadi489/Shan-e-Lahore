@@ -52,8 +52,7 @@ function Emblem() {
 }
 
 // Header brand: the round emblem, then the name. In English the name is styled after the shop's signboard
-// (heavy capitals with the fork-and-spoon "O"); in Urdu it is the Urdu name in Nastaliq. Below 1280 px both
-// step down so the header stays on one line with the area, language, call and cart buttons.
+// (heavy capitals with the fork-and-spoon "O") with the Urdu name under it; in Urdu it is the Urdu name alone.
 export function Wordmark() {
   const { t, i18n } = useTranslation()
   const brand = t('brand')
@@ -66,14 +65,17 @@ export function Wordmark() {
       {i18n.language === 'ur' ? (
         <span className="font-heading text-xl whitespace-nowrap md:text-2xl xl:text-3xl">{brand}</span>
       ) : (
-        <span className="font-[Jost] text-[15px] leading-none font-extrabold tracking-[0.03em] whitespace-nowrap text-raised uppercase min-[400px]:text-[17px] md:text-[17px] lg:text-[19px] xl:text-[28px]">
-          {o < 0 ? brand : (
-            <>
-              {brand.slice(0, o)}
-              <ForkSpoonO />
-              {brand.slice(o + 1)}
-            </>
-          )}
+        <span className="flex flex-col items-start">
+          <span className="font-[Jost] text-[15px] leading-none font-extrabold tracking-[0.03em] whitespace-nowrap text-raised uppercase min-[400px]:text-[17px] xl:text-[22px]">
+            {o < 0 ? brand : (
+              <>
+                {brand.slice(0, o)}
+                <ForkSpoonO />
+                {brand.slice(o + 1)}
+              </>
+            )}
+          </span>
+          <span lang="ur" dir="rtl" className="font-[Noto_Nastaliq_Urdu] text-xs leading-[2]">{t('brand', { lng: 'ur' })}</span>
         </span>
       )}
     </span>

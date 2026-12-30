@@ -5,7 +5,6 @@ import { localized } from '../../i18n'
 import { phoneLabel } from '../../lib/format'
 import { useBranch } from '../../app/useBranch'
 import { OpeningHoursList } from '../../app/OpeningHoursList'
-import { ArchFrame } from '../../components/ArchFrame'
 import { PageBanner, PanelDivider } from '../../components/PageBanner'
 import { InstagramIcon, social, TikTokIcon } from '../../components/SocialIcons'
 import { banners } from '../../assets/banners/banners'
@@ -51,12 +50,12 @@ export function ContactPage() {
             <section>
               <h2 className={label}>{t('info.phone')}</h2>
               <div className="mt-3 flex flex-wrap justify-center gap-3">
-                <a href={`tel:+${b.phone}`} className="flex min-h-12 items-center gap-2 rounded-full bg-brand px-6 font-medium hover:bg-peach">
+                <a href={`tel:+${b.phone}`} className="btn-primary">
                   <PhoneCall aria-hidden className="size-5" />
                   <span dir="ltr">{phoneLabel(b.phone)}</span>
                 </a>
                 {whatsapp && (
-                  <a href={`https://wa.me/${encodeURIComponent(whatsapp)}`} className="flex min-h-12 items-center gap-2 rounded-full border border-ink px-6 font-medium hover:bg-raised">
+                  <a href={`https://wa.me/${encodeURIComponent(whatsapp)}`} className="btn-secondary">
                     {t('info.whatsapp')} <span dir="ltr">{phoneLabel(whatsapp)}</span>
                   </a>
                 )}
@@ -73,7 +72,7 @@ export function ContactPage() {
                     target="_blank"
                     rel="noopener noreferrer"
                     aria-label={`${t(`info.${name}`)} ${social[name].handle}`}
-                    className="flex min-h-12 items-center gap-2 rounded-full border border-ink px-6 font-medium hover:bg-raised"
+                    className="btn-secondary"
                   >
                     <Icon className="size-5" />
                     <span dir="ltr">{social[name].handle}</span>
@@ -95,11 +94,9 @@ export function ContactPage() {
             <section>
               <h2 className={label}>{t('info.map')}</h2>
               <div className="mt-3">
-                <ArchFrame>
-                  <Suspense fallback={<p className="p-6 pt-24 text-center text-sm">{t('home.mapLoading')}</p>}>
-                    <DeliveryAreaMap branch={{ lat: Number(b.lat), lng: Number(b.lng) }} zoom={15} boxClass="h-full" />
-                  </Suspense>
-                </ArchFrame>
+                <Suspense fallback={<p className="flex h-80 items-center justify-center text-sm">{t('home.mapLoading')}</p>}>
+                  <DeliveryAreaMap branch={{ lat: Number(b.lat), lng: Number(b.lng) }} />
+                </Suspense>
               </div>
             </section>
           </>
