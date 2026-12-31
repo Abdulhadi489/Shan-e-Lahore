@@ -28,7 +28,7 @@ export function CartPage() {
         {title}
         <PageBanner image={banners.cart} title={t('pages.cart')}>
           <p>{t('cart.empty')}</p>
-          <Link to="/menu" className="mt-4 inline-flex min-h-12 items-center rounded-full bg-brand px-6 font-medium text-ink hover:bg-peach">
+          <Link to="/menu" className="btn-primary mt-4">
             {t('cart.browseMenu')}
           </Link>
         </PageBanner>
@@ -62,7 +62,7 @@ export function CartPage() {
     <>
       {title}
       {heading}
-      <div className="relative mx-auto -mt-10 flex max-w-[760px] flex-col gap-8">
+      <div className="relative mx-auto -mt-4 flex md:-mt-10 max-w-[760px] flex-col gap-8">
         <div className="surface-panel min-w-0">
           <ul className="flex flex-col divide-y divide-dashed divide-line border-b border-dashed border-line">
             {rows.map(({ line, key, item, unit }) => {
@@ -70,7 +70,7 @@ export function CartPage() {
               const options = item?.addon_groups.flatMap((g) => g.options).filter((o) => line.addonOptionIds.includes(o.id)) ?? []
               return (
                 <li key={key} className="flex flex-wrap items-center gap-x-4 gap-y-3 py-4">
-                  <DishThumb imagePath={item?.image_path} className="h-18 w-16 sm:h-22.5 sm:w-20" />
+                  <DishThumb imagePath={item?.image_path} className="size-16 sm:size-20" />
                   <div className="min-w-40 flex-1">
                     <p className="font-heading text-xl leading-snug font-semibold">{item ? localized(lng, item.name_en, item.name_ur) : t('cart.unknownItem')}</p>
                     {(variant || options.length > 0) && (
@@ -109,7 +109,7 @@ export function CartPage() {
             })}
           </ul>
 
-          <Link to="/menu" className="mt-4 inline-flex min-h-11 items-center gap-2 border-b border-ink font-medium ltr:uppercase ltr:tracking-[0.12em]">
+          <Link to="/menu" className="btn-secondary mt-4">
             <ArrowLeft aria-hidden className="size-4 rtl:-scale-x-100" />
             {t('cart.browseMenu')}
           </Link>
@@ -132,11 +132,11 @@ export function CartPage() {
             </p>
           )}
           {canCheckout ? (
-            <Link to="/checkout" className="mt-2 flex min-h-12 items-center justify-center rounded-full bg-brand px-4 font-medium text-espresso hover:bg-peach ltr:uppercase ltr:tracking-[0.15em]">
+            <Link to="/checkout" className="btn mt-2 bg-brand text-espresso hover:bg-peach ltr:uppercase ltr:tracking-[0.15em]">
               {t('cart.goToCheckout')}
             </Link>
           ) : (
-            <button type="button" disabled className="mt-2 min-h-12 cursor-not-allowed rounded-full bg-brand px-4 font-medium text-espresso opacity-60 ltr:uppercase ltr:tracking-[0.15em]">
+            <button type="button" disabled className="btn mt-2 bg-brand text-espresso ltr:uppercase ltr:tracking-[0.15em]">
               {t('cart.goToCheckout')}
             </button>
           )}

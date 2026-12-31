@@ -41,7 +41,7 @@ export function AppRoutes() {
           element={
             <EmptyPage title="pages.notFound">
               <p className="mt-2">{t('notFound.body')}</p>
-              <Link to="/" className="mt-4 inline-flex min-h-11 items-center text-brand-deep underline">
+              <Link to="/" className="btn-primary mt-4">
                 {t('notFound.goHome')}
               </Link>
             </EmptyPage>

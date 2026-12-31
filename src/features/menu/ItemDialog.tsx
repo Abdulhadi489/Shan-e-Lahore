@@ -1,5 +1,6 @@
 import { useEffect, useRef, useState, type FormEvent } from 'react'
 import { useTranslation } from 'react-i18next'
+import { CartNotice } from '../../app/CartNotice'
 import { localized } from '../../i18n'
 import { formatAmount } from '../../lib/money'
 import { timeLabel } from '../../lib/format'
@@ -73,7 +74,7 @@ function ItemChoices({ item, onDone, onAdd }: { item: MenuItem; onDone: () => vo
             <p className="mt-1 text-ink-muted">{localized(lng, item.description_en, item.description_ur)}</p>
           )}
         </div>
-        <button type="button" onClick={onDone} className="rounded-control border border-line px-3 py-1">
+        <button type="button" onClick={onDone} className="btn-secondary min-h-11 px-4">
           {t('item.close')}
         </button>
       </div>
@@ -140,7 +141,7 @@ function ItemChoices({ item, onDone, onAdd }: { item: MenuItem; onDone: () => vo
           aria-label={t('item.decrease')}
           disabled={quantity <= 1}
           onClick={() => setQuantity((q) => q - 1)}
-          className="size-10 rounded-control border border-ink-muted text-xl disabled:opacity-40"
+          className="size-11 rounded-full border border-line bg-peach text-xl disabled:opacity-40"
         >
           −
         </button>
@@ -152,7 +153,7 @@ function ItemChoices({ item, onDone, onAdd }: { item: MenuItem; onDone: () => vo
           aria-label={t('item.increase')}
           disabled={quantity >= MAX_QUANTITY}
           onClick={() => setQuantity((q) => q + 1)}
-          className="size-10 rounded-control border border-ink-muted text-xl disabled:opacity-40"
+          className="size-11 rounded-full border border-line bg-peach text-xl disabled:opacity-40"
         >
           +
         </button>
@@ -171,12 +172,14 @@ function ItemChoices({ item, onDone, onAdd }: { item: MenuItem; onDone: () => vo
       <button
         type="submit"
         disabled={'error' in result}
-        className="rounded-control bg-brand px-4 py-3 font-medium text-raised hover:bg-brand-deep disabled:cursor-not-allowed disabled:opacity-60"
+        className="btn-primary shrink-0 ltr:uppercase ltr:tracking-[0.08em]"
       >
         {'error' in result ? t('item.add') : t('item.addWithPrice', { price: price(result.price * quantity) })}
       </button>
 
       {forCustomer && <SidesRow excludeItemId={item.id} />}
+      {/* The page's own notice is behind a modal dialog, so sides added here are announced from inside it. */}
+      {forCustomer && <CartNotice />}
     </form>
   )
 }

@@ -52,7 +52,7 @@ export function SidesRow({ excludeItemId }: { excludeItemId?: string }) {
                   addToCart({ itemId: item.id, variantId: null, addonOptionIds: [], quantity: 1 })
                   trackEvent('AddToCart', [{ id: item.id, quantity: 1, price: item.base_price }], item.base_price)
                 }}
-                className="flex h-full w-36 flex-col gap-1 rounded-control border border-line bg-raised p-2 text-start text-sm hover:border-brand-deep active:scale-[0.98]"
+                className="flex h-full w-36 flex-col gap-1 rounded-card border border-line bg-raised p-2 text-start text-sm hover:border-brand-deep active:scale-[0.98]"
               >
                 <DishThumb imagePath={item.image_path} className="h-20 w-full" />
                 <span className="font-medium">{name}</span>

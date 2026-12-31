@@ -3,6 +3,8 @@
 /* Regular weight only: Nastaliq has no real bold, and each weight is 156 KB. */
 @import '@fontsource/noto-nastaliq-urdu/arabic-400.css';
 @import '@fontsource/cormorant-garamond/latin-600.css';
+/* Only the hero's "Lahore.". */
+@import '@fontsource/cormorant-garamond/latin-600-italic.css';
 @import '@fontsource/jost/latin-400.css';
 @import '@fontsource/jost/latin-500.css';
 /* Only the header wordmark, like the shop's signboard letters. */
@@ -43,15 +45,6 @@
       transform: translateY(150%);
     }
   }
-
-  /* The mobile header menu drops in (also only for visitors who allow motion). */
-  --animate-menu-down: menu-down 0.2s ease-out;
-  @keyframes menu-down {
-    from {
-      opacity: 0;
-      transform: translateY(-0.5rem);
-    }
-  }
 }
 
 /* The customer site's fonts (the colours above are the whole site's: one orange, the top bar's, and one off-white).
@@ -59,6 +52,9 @@
    --font-heading-en, --font-body-en, --font-heading-ur and --font-body-ur are set from src/lib/fonts.ts when the
    Super Admin picks other fonts in Settings; while they are unset, the fallbacks below are the original fonts. */
 .heritage {
+  /* Rounder cards and fields than the staff screens. */
+  --radius-control: 0.75rem;
+  --radius-card: 1.25rem;
   --font-heading: var(--font-heading-en, 'Cormorant Garamond', ui-serif, Georgia, serif);
   font-family: var(--font-body-en, 'Jost', var(--font-sans));
 }
@@ -89,6 +85,17 @@ html[lang='ur'] .heritage {
     /* Never less than a notch's inset, so landscape phones keep content out from under it. */
     --page-pad: max(clamp(1rem, 3vw, 2.5rem), env(safe-area-inset-left), env(safe-area-inset-right));
     --header-h: 0px;
+  }
+
+  /* Phones have a fixed tab bar at the bottom; focused fields and links scroll to above it. */
+  @media (width < 48rem) {
+    html {
+      scroll-padding-bottom: calc(4.5rem + env(safe-area-inset-bottom));
+    }
+    /* With the View cart bar above the tab bar, further up still. */
+    html:has([data-cart-bar]) {
+      scroll-padding-bottom: calc(8.5rem + env(safe-area-inset-bottom));
+    }
   }
 
   body {
@@ -158,6 +165,18 @@ html[lang='ur'] .heritage {
   }
 }
 
+/* The customer site's pill buttons: filled for the main action, light for the rest. Inside the espresso cards
+   (.heritage-dark) the colour names are turned light, so buttons there pick their own colours. */
+@utility btn {
+  @apply inline-flex min-h-12 cursor-pointer items-center justify-center gap-2 rounded-full px-6 py-2 text-center font-medium active:scale-[0.98] disabled:cursor-not-allowed disabled:opacity-60;
+}
+@utility btn-primary {
+  @apply btn bg-brand-deep text-raised hover:bg-espresso;
+}
+@utility btn-secondary {
+  @apply btn border border-line bg-peach text-ink hover:border-brand-deep;
+}
+
 /* Card grids add a column whenever there is room (like a video site's grid); one column on small phones. */
 @utility grid-cols-cards {
   grid-template-columns: repeat(auto-fill, minmax(min(18rem, 100%), 1fr));
@@ -169,14 +188,6 @@ html[lang='ur'] .heritage {
   scrollbar-width: none;
   &::-webkit-scrollbar {
     display: none;
-  }
-}
-
-/* Smooth scrolling for the Menu page's own jumps (MenuPage adds the class while it is open); visitors who ask their
-   system for reduced motion keep the instant jump. */
-@media (prefers-reduced-motion: no-preference) {
-  html.smooth-scroll {
-    scroll-behavior: smooth;
   }
 }
 

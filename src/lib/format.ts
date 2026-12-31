@@ -25,3 +25,10 @@ export const clockLabel = (lng: string, iso: string) =>
 // <input type="datetime-local"> holds Lahore wall-clock time (UTC+5, no daylight saving).
 export const toLahoreInput = (iso: string) => new Date(Date.parse(iso) + 5 * 3_600_000).toISOString().slice(0, 16)
 export const fromLahoreInput = (value: string) => new Date(`${value}:00+05:00`).toISOString()
+
+// The week's hours when all seven days are the same, so they fit on one line; otherwise null.
+export function dailyHours<Day extends { open_time: string; close_time: string; is_closed: boolean }>(hours: Day[]) {
+  const [first] = hours
+  const same = hours.length === 7 && hours.every((day) => !day.is_closed && day.open_time === first?.open_time && day.close_time === first.close_time)
+  return same && first ? first : null
+}

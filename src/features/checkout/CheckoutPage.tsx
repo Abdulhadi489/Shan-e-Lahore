@@ -17,6 +17,7 @@ import { useBranch } from '../../app/useBranch'
 import { DishThumb } from '../../components/DishThumb'
 import { Turnstile } from '../../components/Turnstile'
 import { useMenu } from '../menu/useMenu'
+import { useArea } from '../location/areas'
 import { cartSubtotal, clearCart, useCart } from './cart'
 import { LocationPicker, type Pin } from './LocationPicker'
 import { getQuote, OrderApiError, placeOrder } from './orderApi'
@@ -45,6 +46,7 @@ export function CheckoutPage() {
   const lines = useCart()
   const menu = useMenu()
   const branch = useBranch()
+  const area = useArea()
   const [pin, setPin] = useState<Pin | null>(null)
   const [codeInput, setCodeInput] = useState('')
   const [appliedCode, setAppliedCode] = useState<string>()
@@ -149,6 +151,7 @@ export function CheckoutPage() {
                   branch={{ lat: Number(branch.data.lat), lng: Number(branch.data.lng) }}
                   pin={pin}
                   onChange={setPin}
+                  area={area}
                 />
               </div>
             )}
@@ -234,7 +237,7 @@ export function CheckoutPage() {
               const broken = quote.data?.lineErrors.some((e) => e.index === index)
               return (
                 <li key={index} className="flex items-center gap-3 text-sm">
-                  <DishThumb imagePath={item?.image_path} className="h-11 w-10" />
+                  <DishThumb imagePath={item?.image_path} className="size-11" />
                   <span className="min-w-0 flex-1">
                     {line.quantity} × {item ? localized(lng, item.name_en, item.name_ur) : '…'}
                     {variant && ` (${localized(lng, variant.name_en, variant.name_ur)})`}
@@ -259,7 +262,7 @@ export function CheckoutPage() {
               spellCheck={false}
               className={`${inputClass} uppercase`}
             />
-            <button type="button" onClick={applyCode} className="min-h-11 shrink-0 rounded-full border border-ink-muted px-4 font-medium whitespace-nowrap">
+            <button type="button" onClick={applyCode} className="btn min-h-11 shrink-0 bg-ink px-5 whitespace-nowrap text-espresso hover:bg-peach">
               {t('checkout.apply')}
             </button>
           </div>
@@ -307,7 +310,7 @@ export function CheckoutPage() {
           <button
             type="submit"
             disabled={!canPlace || order.isPending}
-            className="min-h-12 rounded-full bg-brand px-4 py-3 text-lg font-medium text-raised hover:bg-brand-deep active:scale-[0.98] disabled:cursor-not-allowed disabled:opacity-60"
+            className="btn bg-brand text-lg text-espresso hover:bg-peach ltr:uppercase ltr:tracking-[0.08em]"
           >
             {order.isPending
               ? t('checkout.placing')

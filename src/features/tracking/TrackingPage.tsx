@@ -138,7 +138,7 @@ export function TrackingPage() {
                   {o.whatsappNumber && (
                     <a
                       href={whatsappLink(o.whatsappNumber, t('tracking.screenshotMessage', { number: o.orderNumber }))}
-                      className="mt-4 inline-flex min-h-12 items-center rounded-full bg-brand px-6 font-medium text-ink hover:bg-peach"
+                      className="btn-primary mt-4"
                     >
                       {t('tracking.sendScreenshot')}
                     </a>
@@ -152,7 +152,7 @@ export function TrackingPage() {
 
           <div className="flex flex-wrap gap-3">
             {o.branchPhone && (
-              <a href={`tel:+${o.branchPhone}`} className="flex min-h-12 items-center gap-2 rounded-full bg-brand px-6 font-medium text-ink hover:bg-peach">
+              <a href={`tel:+${o.branchPhone}`} className="btn-primary">
                 <PhoneCall aria-hidden className="size-5" />
                 {t('tracking.callRestaurant')}
               </a>
@@ -164,7 +164,7 @@ export function TrackingPage() {
                 onClick={() => {
                   if (window.confirm(t('tracking.cancelConfirm'))) cancel.mutate()
                 }}
-                className="min-h-12 rounded-full border border-ink px-6 font-medium disabled:opacity-60 ltr:uppercase ltr:tracking-[0.12em]"
+                className="btn-secondary ltr:uppercase ltr:tracking-[0.12em]"
               >
                 {t('tracking.cancel')}
               </button>

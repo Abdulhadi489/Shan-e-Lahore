@@ -74,13 +74,13 @@ function FontsForm({ saved }: { saved: FontSettings }) {
         <p className="text-sm text-ink-muted sm:col-span-2">{t('admin.settings.fonts.previewNote')}</p>
         <div lang="en" style={{ fontFamily: fontStack('body_en', chosen.body_en) }}>
           <p className="text-3xl font-semibold" style={{ fontFamily: fontStack('heading_en', chosen.heading_en) }}>
-            {t('home.headline', { lng: 'en' })}
+            {t('home.headline', { lng: 'en' })} {t('home.headlineAccent', { lng: 'en' })}
           </p>
           <p className="mt-2">{t('home.subhead', { lng: 'en' })}</p>
         </div>
         <div lang="ur" dir="rtl" className="leading-[2.2]" style={{ fontFamily: fontStack('body_ur', chosen.body_ur) }}>
           <p className="text-3xl font-semibold leading-[1.8]" style={{ fontFamily: fontStack('heading_ur', chosen.heading_ur) }}>
-            {t('home.headline', { lng: 'ur' })}
+            {t('home.headline', { lng: 'ur' })} {t('home.headlineAccent', { lng: 'ur' })}
           </p>
           <p className="mt-2">{t('home.subhead', { lng: 'ur' })}</p>
         </div>

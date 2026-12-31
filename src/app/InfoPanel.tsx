@@ -18,7 +18,7 @@ export function InfoPanel() {
 
   // The top gap and the main column's bottom padding together make the 5 rem the panel had on the Home page.
   return (
-    <div className="mx-auto w-full max-w-[120rem] px-(--page-pad) pt-14 pb-6">
+    <div className="mx-auto w-full max-w-[80rem] px-(--page-pad) pt-14 pb-6">
       {/* One off-white panel so the skyline never shows through; dividers run between the columns (stacked on phones). */}
       <section className="surface-panel flex flex-col divide-y divide-line md:flex-row md:divide-x md:divide-y-0">
         <div className="min-w-0 flex-1 py-6 first:pt-0 last:pb-0 md:px-8 md:py-0 md:first:ps-0 md:last:pe-0">

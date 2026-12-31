@@ -27,6 +27,15 @@ function FollowPin({ pin, version }: { pin: Pin | null; version: number }) {
   return null
 }
 
+// Opens the map on the customer's chosen area, without placing the pin: only they can do that.
+function FollowArea({ area }: { area: Pin | undefined }) {
+  const map = useMap()
+  useEffect(() => {
+    if (area) map.setView(area, 15)
+  }, [map, area])
+  return null
+}
+
 function CentreButton({ onChange }: { onChange: (pin: Pin) => void }) {
   const { t } = useTranslation()
   const map = useMap()
@@ -43,7 +52,7 @@ function CentreButton({ onChange }: { onChange: (pin: Pin) => void }) {
         const { lat, lng } = map.getCenter()
         onChange({ lat, lng })
       }}
-      className="absolute bottom-3 start-3 z-[1000] rounded-control border border-ink-muted bg-raised px-3 py-2 text-sm font-bold"
+      className="absolute bottom-3 start-3 z-[1000] rounded-full border border-ink-muted bg-raised px-4 py-2 text-sm font-bold"
     >
       {t('checkout.pinAtCentre')}
     </button>
@@ -54,10 +63,12 @@ export function LocationPicker({
   branch,
   pin,
   onChange,
+  area,
 }: {
   branch: Pin
   pin: Pin | null
   onChange: (pin: Pin) => void
+  area?: Pin
 }) {
   const { t } = useTranslation()
   const [locating, setLocating] = useState(false)
@@ -87,7 +98,7 @@ export function LocationPicker({
         type="button"
         onClick={locateMe}
         disabled={locating}
-        className="mb-3 min-h-11 rounded-full bg-brand px-5 font-medium text-ink hover:bg-peach disabled:opacity-60"
+        className="btn-primary mb-3"
       >
         {locating ? t('checkout.locating') : t('checkout.useMyLocation')}
       </button>
@@ -112,6 +123,7 @@ export function LocationPicker({
               }}
             />
           )}
+          <FollowArea area={area} />
           <ClickToPlace onChange={onChange} />
           <FollowPin pin={pin} version={followVersion} />
           <CentreButton onChange={onChange} />
@@ -123,19 +135,10 @@ export function LocationPicker({
 }
 
 // Read-only map of the restaurant's location (contact page).
-// boxClass sizes the map: a bordered 18 rem box by default; the contact page's arch frame passes h-full.
-export function DeliveryAreaMap({
-  branch,
-  zoom = 11,
-  boxClass = 'h-72 rounded-card border border-line',
-}: {
-  branch: Pin
-  zoom?: number
-  boxClass?: string
-}) {
+export function DeliveryAreaMap({ branch }: { branch: Pin }) {
   return (
-    <div dir="ltr" className={`isolate overflow-hidden ${boxClass}`}>
-      <MapContainer center={branch} zoom={zoom} scrollWheelZoom={false} className="h-full w-full">
+    <div dir="ltr" className="isolate h-80 overflow-hidden rounded-card border border-line">
+      <MapContainer center={branch} zoom={15} scrollWheelZoom={false} className="h-full w-full">
         <TileLayer url={tiles} attribution={attribution} />
         <Marker position={branch} icon={branchIcon} interactive={false} />
       </MapContainer>

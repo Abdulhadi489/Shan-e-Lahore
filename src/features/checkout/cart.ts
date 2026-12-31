@@ -19,6 +19,8 @@ function readSavedCart(): CartLine[] {
 }
 
 let lines = readSavedCart()
+// A new object for every add, so the "added to cart" notice shows again for the same dish.
+let lastAdded: { itemId: string } | null = null
 
 function save(next: CartLine[]) {
   lines = next
@@ -38,6 +40,7 @@ export function lineKey(line: Omit<CartLine, 'quantity'>) {
 export function addToCart(line: CartLine) {
   const key = lineKey(line)
   const existing = lines.find((l) => lineKey(l) === key)
+  lastAdded = { itemId: line.itemId }
   save(
     existing
       ? lines.map((l) => (l === existing ? { ...l, quantity: Math.min(l.quantity + line.quantity, MAX_QUANTITY) } : l))
@@ -70,6 +73,10 @@ export function clearCart() {
 function subscribe(notify: () => void) {
   listeners.add(notify)
   return () => listeners.delete(notify)
+}
+
+export function useLastAdded() {
+  return useSyncExternalStore(subscribe, () => lastAdded)
 }
 
 export function useCart() {

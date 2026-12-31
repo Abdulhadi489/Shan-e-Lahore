@@ -7,10 +7,9 @@ const saveData = Boolean((navigator as Navigator & { connection?: { saveData?: b
 const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches || saveData
 const video = window.matchMedia('(max-width: 767px)').matches ? topVideoMobile : topVideo
 
-// Decorative: the shop's video filling the hero behind the headline. The poster shows until the video plays,
-// stays if autoplay is blocked, and replaces the video for the visitors above. The dark wash
-// (espresso, heavier at the top and bottom) keeps the cream text readable on bright frames.
-export function HeroVideo({ poster }: { poster: string | undefined }) {
+// Decorative: the shop's video filling its box. The poster shows until the video plays,
+// stays if autoplay is blocked, and replaces the video for the visitors above.
+export function ShopVideo({ poster }: { poster: string | undefined }) {
   return (
     <div aria-hidden className="absolute inset-0 -z-10 bg-espresso">
       {reducedMotion ? (
@@ -18,7 +17,6 @@ export function HeroVideo({ poster }: { poster: string | undefined }) {
       ) : (
         <video src={video} poster={poster} autoPlay muted loop playsInline preload="metadata" className="size-full object-cover" />
       )}
-      <div className="absolute inset-0 bg-linear-to-b from-ink/55 via-ink/35 to-ink/75" />
     </div>
   )
 }

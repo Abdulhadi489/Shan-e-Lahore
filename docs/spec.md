@@ -42,7 +42,7 @@ The customer site is mobile-first, because most Lahore food orders come from pho
 | Home | Hero banner, featured deals, popular items, delivery radius shown on a map, opening hours, call and WhatsApp buttons |
 | Menu | Categories with a sticky category bar, item cards with photo, price and a sold-out state; tapping an item opens its variant and add-on choices |
 | Cart | Items with chosen options, quantity edits, discount code field, subtotal, delivery fee and total, minimum-order warning |
-| Checkout | Name, phone, required map pin ("use my location" or drag the pin), full address and landmark, delivery notes, payment method; delivery charge calculated from the distance in km; pins outside the radius blocked; guest checkout only, and nothing is saved on the customer's phone except the language choice |
+| Checkout | Name, phone, required map pin ("use my location" or drag the pin), full address and landmark, delivery notes, payment method; delivery charge calculated from the distance in km; pins outside the radius blocked; guest checkout only; no personal details are saved on the customer's phone, only the language choice, the cart (dishes and quantities) and the delivery area picked |
 | Order placed and tracking | Order number, payment instructions with account numbers and a "send screenshot on WhatsApp" button for transfer orders, status timeline (awaiting call, confirmed, preparing, out for delivery, delivered), restaurant phone number; reachable by link without logging in |
 | Static pages | About, contact with map, terms, privacy and refund policy |
 
