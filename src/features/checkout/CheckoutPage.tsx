@@ -5,6 +5,7 @@ import { useForm, useWatch } from 'react-hook-form'
 import { zodResolver } from '@hookform/resolvers/zod'
 import { keepPreviousData, useMutation, useQuery } from '@tanstack/react-query'
 import { useTranslation } from 'react-i18next'
+import { MapPin } from 'lucide-react'
 import type { ParseKeys } from 'i18next'
 import type { z } from 'zod'
 import { localized } from '../../i18n'
@@ -307,8 +308,16 @@ export function CheckoutPage() {
             </p>
           )}
 
+          {/* The button stays disabled without a pin, so say why right where the customer is looking. */}
+          {!pin && (
+            <p id="need-location" className="flex items-start gap-2 rounded-control border border-danger px-3 py-2 text-sm font-medium text-danger">
+              <MapPin aria-hidden className="mt-0.5 size-5 shrink-0" />
+              {t('checkout.needLocation')}
+            </p>
+          )}
           <button
             type="submit"
+            aria-describedby={pin ? undefined : 'need-location'}
             disabled={!canPlace || order.isPending}
             className="btn bg-brand text-lg text-espresso hover:bg-peach ltr:uppercase ltr:tracking-[0.08em]"
           >
