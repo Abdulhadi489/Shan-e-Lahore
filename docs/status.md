@@ -25,6 +25,8 @@ Live (dev data): https://www.shanelahore.com (cPanel hosting since 11 Nov), back
 
 **23 December:** `react-router` 8.4.0 to 8.5.3 for the two advisories that failed `npm audit` in CI. 8.5.5 is newer but under 14 days old.
 
+**31 December (on `Khan-Branch`):** checkout shows a notice above "Place order" while no map pin is set. To do: a person reviews the Urdu string `checkout.needLocation`.
+
 ## Milestone checklists
 
 Tick items as they land. Items come from `CLAUDE.md` section 15 and `docs/spec.md`.
